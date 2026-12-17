@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: partner-a-backend-service
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.18
+      - key: PLANIFY_BASE_URL
+        value: https://testing.planify.in
+      - key: PLANIFY_API_KEY
+        sync: false
+      - key: PLANIFY_API_SECRET
+        sync: false
+      - key: PARTNER_SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: http://localhost:3000,http://localhost:5173
